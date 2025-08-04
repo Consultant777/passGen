@@ -1,0 +1,19 @@
+import math
+import string
+import random
+from datetime import datetime
+def gen_pass(lenght):
+    letters = string.ascii_letters  #az,AZ
+    digits =string.digits #09
+    mark = string.punctuation #}{_@:}etc
+    all_chars= letters + digits + mark
+    password = "" #pass banar jonnno space
+
+    for i in range (lenght):  #joto mon chay random sonkha
+        password += random.choice(all_chars)
+    return password
+my_password = gen_pass(12)  
+now = datetime.now().strftime("%Y-%m-%d %H:%M:%S") 
+with open ("password.txt","a") as file:
+    file.write(f"[{now}] your password : {my_password}\n")
+print("your password:" , my_password)
